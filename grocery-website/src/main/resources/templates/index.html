@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Grocery Store</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Grocery Store</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2>Available Products</h2>
+        <div class="row">
+            <div th:each="grocery : ${groceries}" class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${grocery.name}">Product Name</h5>
+                        <p class="card-text">
+                            Price: $<span th:text="${grocery.price}">0.00</span><br>
+                            Category: <span th:text="${grocery.category}">Category</span>
+                        </p>
+                        <a th:href="@{/grocery/{id}(id=${grocery.id})}" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

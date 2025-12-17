@@ -1,0 +1,43 @@
+# Ignore target directory
+/target/
+
+# Ignore IntelliJ IDEA project files
+/.idea/
+
+# Ignore Eclipse project files
+/.classpath
+/.project
+/.settings
+
+# Ignore database-related files
+/.sql/
+
+# Ignore all .sql files
+*.sql
+
+# Ignore Maven build files
+/log/
+*.log
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
+
+# Ignore compiled Java classes
+*.class
+
+# Ignore temporary files
+*.tmp
+*.bak
+*.swp
+
+# Ignore JAR/WAR/EAR files
+*.jar
+*.war
+*.ear
+
+# Ignore test reports
+/surefire-reports/
+
+# Ignore application properties
+application-test.properties
