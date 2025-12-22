@@ -15,15 +15,15 @@ public class GroceryController {
 
     @GetMapping("/")
     public String listGroceries(Model model) {
-        List<GroceryItem> groceries = groceryService.getAllGroceries();
-        model.addAttribute("groceries", groceries);
+        List<GroceryItem> creditCards = groceryService.getAllGroceries();
+        model.addAttribute("creditCards", creditCards);
         return "index";
     }
 
-    @GetMapping("/grocery/{id}")
+    @GetMapping("/creditcard/{id}")
     public String getGrocery(@PathVariable Long id, Model model) {
-        model.addAttribute("grocery", groceryService.getGroceryById(id));
-        return "grocery";
+        model.addAttribute("creditCard", groceryService.getGroceryById(id));
+        return "credit-card-details";
     }
 
     @PostMapping("/add")
