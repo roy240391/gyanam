@@ -1,96 +1,233 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>SBI Credit Card - Premium Credit Cards</title>
+    <title>SBI Credit Cards - Intelligent Banking Solutions</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
+        :root {
+            --sbi-blue: #003d82;
+            --sbi-light-blue: #0066CC;
+            --sbi-gold: #FFD700;
+            --sbi-dark: #1a1a2e;
+            --sbi-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--sbi-light);
+            color: #333;
+            line-height: 1.6;
         }
+
+        /* Navigation Bar */
         .navbar {
-            background: linear-gradient(to right, #1a1a2e, #16213e) !important;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, var(--sbi-blue) 0%, #002847 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
+
         .navbar-brand {
-            font-size: 24px;
-            font-weight: bold;
-            color: #fff !important;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: white !important;
         }
+
+        .navbar-brand span {
+            color: var(--sbi-gold);
+        }
+
+        .nav-link {
+            color: white !important;
+            margin: 0 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--sbi-gold) !important;
+        }
+
+        /* Hero Section */
         .hero-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--sbi-blue) 0%, var(--sbi-light-blue) 100%);
             color: white;
-            padding: 60px 0;
-            margin-bottom: 40px;
-            border-radius: 10px;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
         }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="%23003d82"/><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            opacity: 0.1;
+        }
+
         .hero-section h1 {
-            font-size: 48px;
-            font-weight: bold;
+            font-size: 56px;
+            font-weight: 800;
             margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -1px;
         }
+
         .hero-section p {
-            font-size: 18px;
-            margin-bottom: 10px;
+            font-size: 22px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
         }
-        .card {
+
+        .cta-button {
+            background: var(--sbi-gold);
+            color: var(--sbi-blue);
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: 700;
             border: none;
-            border-radius: 10px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            background: #FFC700;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--sbi-blue);
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--sbi-gold);
+            border-radius: 2px;
+        }
+
+        /* Card Styles */
+        .credit-card {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
             height: 100%;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow: hidden;
+            position: relative;
         }
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+
+        .credit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--sbi-blue) 0%, var(--sbi-gold) 100%);
         }
+
+        .credit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(0, 61, 130, 0.15);
+        }
+
         .card-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--sbi-blue) 0%, var(--sbi-light-blue) 100%);
             color: white;
-            border-radius: 10px 10px 0 0;
-            padding: 20px;
-            font-weight: bold;
-            font-size: 18px;
-        }
-        .card-body {
             padding: 25px;
-        }
-        .card-title {
-            color: #1a1a2e;
-            font-weight: bold;
+            font-weight: 700;
             font-size: 20px;
-            margin-bottom: 15px;
+            border-bottom: 3px solid var(--sbi-gold);
         }
+
+        .card-body {
+            padding: 30px;
+        }
+
         .badge-type {
             display: inline-block;
-            background: #667eea;
+            background: linear-gradient(135deg, var(--sbi-blue) 0%, var(--sbi-light-blue) 100%);
             color: white;
-            padding: 5px 12px;
-            border-radius: 20px;
+            padding: 6px 14px;
+            border-radius: 25px;
             font-size: 12px;
-            margin-bottom: 10px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
+
+        .card-detail {
+            margin: 15px 0;
+            font-size: 15px;
+        }
+
+        .card-detail strong {
+            color: var(--sbi-blue);
+            font-weight: 700;
+        }
+
         .fee-info {
-            background: #f0f4ff;
-            padding: 10px;
-            border-left: 4px solid #667eea;
-            margin: 10px 0;
-            border-radius: 5px;
-        }
-        .feature-list {
-            background: #fff;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f0ff 100%);
             padding: 15px;
+            border-left: 4px solid var(--sbi-blue);
+            margin: 15px 0;
             border-radius: 5px;
-            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .feature-list {
+            background: var(--sbi-light);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
             font-size: 14px;
             line-height: 1.8;
+            border-left: 4px solid var(--sbi-gold);
         }
+
         .btn-details {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--sbi-blue) 0%, var(--sbi-light-blue) 100%);
             border: none;
             color: white;
             padding: 10px 20px;
@@ -99,59 +236,462 @@
             display: inline-block;
             margin-top: 10px;
             transition: opacity 0.3s;
+            font-weight: 600;
         }
+
         .btn-details:hover {
             opacity: 0.9;
             color: white;
         }
-        .container {
-            max-width: 1200px;
+
+        .btn-compare, .btn-favorite {
+            background: white;
+            border: 2px solid var(--sbi-blue);
+            color: var(--sbi-blue);
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
         }
-        .section-title {
+
+        .btn-compare:hover {
+            background: var(--sbi-blue);
             color: white;
-            font-size: 32px;
-            font-weight: bold;
-            margin-top: 30px;
-            margin-bottom: 30px;
+        }
+
+        .btn-favorite:hover {
+            background: var(--sbi-gold);
+            color: var(--sbi-blue);
+            border-color: var(--sbi-gold);
+        }
+
+        /* Filter Styles */
+        .filter-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid var(--sbi-blue);
+            color: var(--sbi-blue);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .filter-btn:hover {
+            background: var(--sbi-light-blue);
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--sbi-blue) 0%, var(--sbi-light-blue) 100%);
+            color: white;
+            border-color: var(--sbi-blue);
+        }
+
+        /* Search Bar */
+        .search-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--sbi-blue);
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
             text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 61, 130, 0.15);
+        }
+
+        .feature-card i {
+            font-size: 48px;
+            color: var(--sbi-gold);
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: var(--sbi-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            max-width: 300px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .notification.show {
+            opacity: 1;
+        }
+
+        .notification-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .notification-info {
+            background: var(--sbi-blue);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--sbi-blue) 0%, #002847 100%);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        footer h3 {
+            color: var(--sbi-gold);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: var(--sbi-gold);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            padding-top: 30px;
+            margin-top: 30px;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .credit-card {
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Fade In Animation */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Section Wrapper */
+        .section-wrapper {
+            padding: 60px 0;
+        }
+
+        .section-wrapper.light {
+            background: white;
+        }
+
+        .section-wrapper.dark {
+            background: var(--sbi-light);
         }
     </style>
 </head>
 <body>
+    <!-- Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
-            <a class="navbar-brand" href="/">💳 SBI Credit Cards</a>
+            <a class="navbar-brand" href="/">
+                <img src="https://www.sbicard.com/assets/images/logo.png" alt="SBI Credit Card" height="50" style="margin-right: 15px;">
+                <span style="font-size: 24px; font-weight: bold;">SBI Credit Cards</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#cards">Our Cards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#benefits">Benefits</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Why Choose SBI</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
         </div>
     </nav>
 
-    <div class="container">
-        <div class="hero-section">
-            <div class="container">
-                <h1>Explore Premium Credit Cards</h1>
-                <p>Choose from our exclusive range of credit cards with amazing benefits and rewards</p>
-                <p>✨ Best cashback offers • 🏆 Premium benefits • 🎁 Exclusive rewards</p>
-            </div>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>🏦 Welcome to SBI Credit Cards</h1>
+            <p>Experience the power of intelligent banking with premium credit card solutions</p>
+            <p style="margin-top: 20px; font-size: 16px;">
+                <i class="fas fa-check-circle"></i> Exclusive Rewards &nbsp;
+                <i class="fas fa-check-circle"></i> Premium Benefits &nbsp;
+                <i class="fas fa-check-circle"></i> Best Offers
+            </p>
+            <button class="cta-button" onclick="document.getElementById('cards').scrollIntoView({behavior: 'smooth'});">
+                Explore Cards <i class="fas fa-arrow-down"></i>
+            </button>
         </div>
+    </section>
 
-        <!-- Filter Section -->
-        <div style="margin: 30px 0; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <h3 style="color: #1a1a2e; margin-bottom: 15px;">🔍 Filter & Sort</h3>
-            
-            <!-- Search Bar -->
-            <div style="margin-bottom: 15px;">
-                <input type="text" class="search-input" placeholder="Search by card name or features..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;">
-            </div>
-            
-            <!-- Filter Buttons -->
-            <div style="margin-bottom: 15px;">
-                <label style="font-weight: bold; display: block; margin-bottom: 10px;">Category:</label>
-                <div class="filter-container" style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <!-- Dynamically populated by JavaScript -->
+    <!-- Why Choose SBI Section -->
+    <section class="section-wrapper light" id="benefits">
+        <div class="container">
+            <h2 class="section-title">Why Choose SBI Credit Cards?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>Exclusive Benefits</h3>
+                    <p>Access premium benefits including lounge access, travel insurance, and more</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-percentage"></i>
+                    <h3>Rewarding Offers</h3>
+                    <p>Earn cashback, reward points, and special bonuses on every transaction</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Secure & Safe</h3>
+                    <p>Bank-grade security with advanced fraud protection and buyer protection</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Dedicated customer support available round the clock for assistance</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobile Banking</h3>
+                    <p>Easy management of your card through SBI's mobile app</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Premium Perks</h3>
+                    <p>Exclusive deals and offers at partner merchants</p>
                 </div>
             </div>
-            
-            <!-- Sort Options -->
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        </div>
+    </section>
+
+    <!-- Credit Cards Section -->
+    <section class="section-wrapper dark" id="cards">
+        <div class="container">
+            <h2 class="section-title">Our Credit Card Collection</h2>
+
+            <!-- Search & Filter Section -->
+            <div style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 40px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+                <h4 style="color: var(--sbi-blue); font-weight: 700; margin-bottom: 15px;">
+                    <i class="fas fa-search"></i> Find Your Perfect Card
+                </h4>
+                
+                <!-- Search Bar -->
+                <div style="margin-bottom: 20px;">
+                    <input type="text" class="search-input" placeholder="Search by card name or features..." oninput="searchCards(this.value)">
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div style="margin-bottom: 15px;">
+                    <label style="font-weight: 700; color: var(--sbi-blue); display: block; margin-bottom: 10px;">Filter by Category:</label>
+                    <div class="filter-container"></div>
+                </div>
+                
+                <!-- Sort Options -->
+                <div style="border-top: 1px solid #eee; padding-top: 15px;">
+                    <label style="font-weight: 700; color: var(--sbi-blue); display: block; margin-bottom: 10px;">Sort By:</label>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button onclick="sortCards('name')" class="btn btn-sm" style="background: var(--sbi-blue); color: white; border: none; padding: 8px 15px; border-radius: 5px; font-weight: 600;">
+                            <i class="fas fa-sort-alpha-down"></i> Name (A-Z)
+                        </button>
+                        <button onclick="sortCards('annual-fee-low')" class="btn btn-sm" style="background: var(--sbi-blue); color: white; border: none; padding: 8px 15px; border-radius: 5px; font-weight: 600;">
+                            <i class="fas fa-arrow-down"></i> Fee (Low to High)
+                        </button>
+                        <button onclick="sortCards('annual-fee-high')" class="btn btn-sm" style="background: var(--sbi-blue); color: white; border: none; padding: 8px 15px; border-radius: 5px; font-weight: 600;">
+                            <i class="fas fa-arrow-up"></i> Fee (High to Low)
+                        </button>
+                        <button onclick="sortCards('credit-limit-high')" class="btn btn-sm" style="background: var(--sbi-blue); color: white; border: none; padding: 8px 15px; border-radius: 5px; font-weight: 600;">
+                            <i class="fas fa-rupee-sign"></i> Credit Limit
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="row">
+                <div th:each="creditCard : ${creditCards}" class="col-lg-4 col-md-6 mb-4 fade-in" 
+                     th:attr="data-card-type=${creditCard.cardType}, data-card-id=${creditCard.id}, data-card-name=${creditCard.cardName}, data-annual-fee=${creditCard.annualFee}, data-credit-limit=${creditCard.creditLimit}">
+                    <div class="credit-card">
+                        <div class="card-header">
+                            <i class="fas fa-credit-card"></i> <span th:text="${creditCard.cardName}">Card Name</span>
+                        </div>
+                        <div class="card-body">
+                            <span class="badge-type" th:text="${creditCard.cardType}">Card Type</span>
+                            
+                            <div class="card-detail">
+                                <strong><i class="fas fa-building"></i> Issuer:</strong> <span th:text="${creditCard.issuer}">Bank Name</span>
+                            </div>
+                            
+                            <div class="fee-info">
+                                <i class="fas fa-tag"></i> <strong>Annual Fee:</strong> <span style="color: var(--sbi-blue); font-weight: 700;">₹<span th:text="${creditCard.annualFee}">0</span></span>
+                            </div>
+                            
+                            <div class="feature-list">
+                                <strong><i class="fas fa-star"></i> Key Features:</strong><br>
+                                <span th:text="${creditCard.features}">Features list</span>
+                            </div>
+                            
+                            <div class="card-detail">
+                                <strong><i class="fas fa-credit-card"></i> Credit Limit:</strong>
+                                <span style="color: var(--sbi-blue); font-weight: 700;">₹<span th:text="${#numbers.formatDecimal(creditCard.creditLimit / 100000, 0, 1)}">0</span>L</span>
+                            </div>
+                            
+                            <div class="card-detail">
+                                <strong><i class="fas fa-gift"></i> Special Offer:</strong><br>
+                                <em th:text="${creditCard.offerDescription}">Offer details</em>
+                            </div>
+                            
+                            <div style="display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap;">
+                                <a th:href="@{/creditcard/{id}(id=${creditCard.id})}" class="btn-details" style="flex: 1;">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </a>
+                                <button type="button"
+                                        class="btn-compare" 
+                                        th:data-card-id="${creditCard.id}"
+                                        th:data-card-name="${creditCard.cardName}"
+                                        onclick="toggleComparison(this.getAttribute('data-card-id'), this.getAttribute('data-card-name'))"
+                                        style="flex: 1;">
+                                    <i class="fas fa-chart-bar"></i> Compare
+                                </button>
+                                <button type="button"
+                                        class="btn-favorite"
+                                        th:data-card-id="${creditCard.id}"
+                                        th:data-card-name="${creditCard.cardName}"
+                                        onclick="toggleFavorite(this.getAttribute('data-card-id'), this.getAttribute('data-card-name'))"
+                                        style="flex: 1;">
+                                    <i class="fas fa-heart"></i> Like
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call-to-Action Section -->
+    <section class="section-wrapper light" id="features" style="background: linear-gradient(135deg, var(--sbi-blue) 0%, var(--sbi-light-blue) 100%); color: white; padding: 80px 0;">
+        <div class="container text-center">
+            <h2 style="color: white; font-size: 42px; font-weight: 800; margin-bottom: 20px;">
+                Ready to Apply for Your SBI Credit Card?
+            </h2>
+            <p style="font-size: 18px; margin-bottom: 30px; color: rgba(255, 255, 255, 0.9);">
+                Choose from our premium collection and enjoy exclusive benefits, rewards, and offers
+            </p>
+            <button class="cta-button" onclick="alert('Redirecting to application form...');">
+                Apply Now <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h3><i class="fas fa-credit-card"></i> About SBI</h3>
+                    <p>State Bank of India is India's largest bank with a strong presence across the globe, offering innovative financial solutions for personal and business banking needs.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h3><i class="fas fa-link"></i> Quick Links</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Apply Online</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Track Application</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> FAQs</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h3><i class="fas fa-phone"></i> Contact Us</h3>
+                    <p>
+                        <i class="fas fa-phone-alt"></i> <strong>Toll Free:</strong> 1800-425-3800<br>
+                        <i class="fas fa-envelope"></i> <strong>Email:</strong> support@sbi.co.in<br>
+                        <i class="fas fa-globe"></i> <strong>Website:</strong> www.sbi.co.in
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 State Bank of India. All Rights Reserved. | 
+                <a href="#">Privacy Policy</a> | 
+                <a href="#">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div class="notification"></div>
+
+    <script src="/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
                 <label style="font-weight: bold;">Sort By:</label>
                 <button onclick="sortCards('name')" style="padding: 8px 15px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">Name (A-Z)</button>
                 <button onclick="sortCards('annual-fee-low')" style="padding: 8px 15px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">Annual Fee (Low to High)</button>
@@ -188,14 +728,19 @@
                         
                         <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
                             <a th:href="@{/creditcard/{id}(id=${creditCard.id})}" class="btn-details">View Details</a>
-                            <button th:onclick="'toggleComparison(' + ${creditCard.id} + ', &quot;' + ${creditCard.cardName} + '&quot;)'" 
+                            <button type="button"
                                     class="btn-compare" 
-                                    th:attr="data-card-id=${creditCard.id}, data-card-name=${creditCard.cardName}"
+                                    th:data-card-id="${creditCard.id}"
+                                    th:data-card-name="${creditCard.cardName}"
+                                    onclick="toggleComparison(this.getAttribute('data-card-id'), this.getAttribute('data-card-name'))"
                                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-size: 13px;">
                                 ➕ Compare
                             </button>
-                            <button th:onclick="'toggleFavorite(' + ${creditCard.id} + ', &quot;' + ${creditCard.cardName} + '&quot;)'"
-                                    th:attr="data-favorite=${creditCard.id}"
+                            <button type="button"
+                                    class="btn-favorite"
+                                    th:data-card-id="${creditCard.id}"
+                                    th:data-card-name="${creditCard.cardName}"
+                                    onclick="toggleFavorite(this.getAttribute('data-card-id'), this.getAttribute('data-card-name'))"
                                     style="background: white; border: 2px solid #667eea; color: #667eea; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: bold;">
                                 🤍 Favorite
                             </button>
